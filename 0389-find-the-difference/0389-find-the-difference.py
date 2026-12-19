@@ -1,6 +1,8 @@
 class Solution(object):
     def findTheDifference(self, s, t):
-        return chr(sum(ord(c) for c in t) - sum(ord(c) for c in s))
+        for ch in set(t):
+            if t.count(ch) > s.count(ch):
+                return ch
         """
         :type s: str
         :type t: str
